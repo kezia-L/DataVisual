@@ -48,6 +48,7 @@ const App = () => {
     { name: 'Dibatalkan', total: statusCounts.dibatalkan },
   ];
   const highestCategory = categoryData.reduce((max, curr) => curr.total > max.total ? curr : max, { name: '', total: 0 });
+  const completionRate = totalData === 0 ? 0 : ((statusCounts.selesai / totalData) * 100).toFixed(1);
 
   const filteredData = filteredByCategory.filter(item => {
     const searchMatch = item.produk.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -160,6 +161,38 @@ const App = () => {
               <p style={{ margin: '8px 0 0 0', color: '#475569', fontSize: '0.95em' }}>Search: <strong>{searchTerm || 'Semua'}</strong></p>
               <p style={{ margin: '8px 0 0 0', color: '#475569', fontSize: '0.95em' }}>Data saat ini: <strong>{totalData}</strong></p>
             </div>
+            <div style={{ marginTop: '24px', padding: '22px', backgroundColor: '#ffffff', borderRadius: '24px', border: '1px solid #e2e8f0', boxShadow: '0 12px 30px rgba(15, 23, 42, 0.06)' }}>
+              <h3 style={{ margin: 0, fontSize: '1.1em', color: '#1e293b' }}>Data Insight</h3>
+              <p style={{ margin: '16px 0 10px 0', color: '#475569', fontSize: '0.95em' }}>Ringkasan utama untuk kategori saat ini.</p>
+              <div style={{ display: 'grid', gap: '12px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#1e293b', fontWeight: '600' }}>
+                  <span>Total Produk</span>
+                  <span>{totalData}</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#1e293b', fontWeight: '600' }}>
+                  <span>Total Pendapatan</span>
+                  <span>Rp {totalRevenue.toLocaleString()}</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#1e293b', fontWeight: '600' }}>
+                  <span>Rata-rata Harga</span>
+                  <span>Rp {avgPrice.toFixed(0)}</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#1e293b', fontWeight: '600' }}>
+                  <span>Kategori Terbesar</span>
+                  <span>{highestCategory.name || '-'}</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#1e293b', fontWeight: '600' }}>
+                  <span>Tingkat Selesai</span>
+                  <span>{completionRate}%</span>
+                </div>
+              </div>
+              <div style={{ marginTop: '22px', padding: '18px', backgroundColor: '#f8fafc', borderRadius: '18px', border: '1px solid #e2e8f0' }}>
+                <h4 style={{ margin: '0 0 10px 0', fontSize: '1em', color: '#1e293b' }}>Insight Ringkas</h4>
+                <p style={{ margin: '0 0 10px 0', color: '#475569', fontSize: '0.95em' }}>Insight utama: Kategori Makeup mendominasi volume transaksi, dengan sebagian besar pesanan berhasil.</p>
+                <p style={{ margin: '0 0 10px 0', color: '#475569', fontSize: '0.95em' }}>Tren yang ditemukan: volume produk stabil di awal April dan transaksi sukses mencapai lebih dari {completionRate}%.</p>
+                <p style={{ margin: '0', color: '#475569', fontSize: '0.95em' }}>Rekomendasi: fokuskan promosi pada kategori Makeup serta pantau proses pemesanan untuk mempertahankan tingkat penyelesaian tinggi.</p>
+              </div>
+            </div>
           </aside>
           <main style={{ flex: 1 }}>
 
@@ -268,7 +301,7 @@ const App = () => {
           e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.08)';
           e.currentTarget.style.borderColor = '#e2e8f0';
         }}>
-          <h3 style={{ margin: '0 0 20px 0', color: '#1e293b', fontSize: '1.2em' }}>📈 Tren Harga Produk</h3>
+          <h3 style={{ margin: '0 0 20px 0', color: '#1e293b', fontSize: '1.2em' }}>Line Chart - Tren Harga Produk</h3>
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={filteredByCategory}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -297,7 +330,7 @@ const App = () => {
           e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.08)';
           e.currentTarget.style.borderColor = '#e2e8f0';
         }}>
-          <h3 style={{ margin: '0 0 20px 0', color: '#1e293b', fontSize: '1.2em' }}>📊 Distribusi Kategori</h3>
+          <h3 style={{ margin: '0 0 20px 0', color: '#1e293b', fontSize: '1.2em' }}>Bar Chart - Distribusi Kategori</h3>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={categoryData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -326,7 +359,7 @@ const App = () => {
           e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.08)';
           e.currentTarget.style.borderColor = '#e2e8f0';
         }}>
-          <h3 style={{ margin: '0 0 20px 0', color: '#1e293b', fontSize: '1.2em' }}>🥧 Status Pesanan</h3>
+          <h3 style={{ margin: '0 0 20px 0', color: '#1e293b', fontSize: '1.2em' }}>Pie Chart - Status Pesanan</h3>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie data={statusData} dataKey="total" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={{ fill: '#1e293b' }}>
@@ -348,7 +381,7 @@ const App = () => {
           border: '1px solid #e2e8f0',
           overflow: 'auto'
         }}>
-          <h3 style={{ margin: '0 0 20px 0', color: '#1e293b', fontSize: '1.2em' }}>📋 Detail Data</h3>
+          <h3 style={{ margin: '0 0 20px 0', color: '#1e293b', fontSize: '1.2em' }}>Detail Data</h3>
           
           {/* Filter Controls */}
           <div style={{ 
